@@ -1,0 +1,29 @@
+{
+  // 와치메이트 웹 화면. 계산은 하지 않고, 빌더에 배포한 에이전트를 부르고 가족 답만 기억한다.
+  "name": "watchmate",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/r/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PLAN", "class_name": "Plan" },
+      { "name": "GATE", "class_name": "Gate" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Plan", "Gate"] }],
+  "vars": {
+    // 빌더에 배포한 와치메이트 에이전트(v1.2)의 운영 엔드포인트. API 키는 비밀값 AGENT_KEY로 따로 넣는다.
+    "AGENT_URL": "https://watchmate-b0fe5f.agent.be-myagent.ai",
+    // 하루에 에이전트를 부를 수 있는 횟수. 팀 토큰 한도를 지키려고 둔다.
+    "DAILY_CAP": "300"
+  },
+  // 같은 곳에서 1분에 120번 넘게 부르면 잠시 막는다
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
+  // 오류 기록만 남긴다. 요청마다 남는 기록에는 주소(확인 링크)가 들어가므로 끈다.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<title>와치메이트 · 하원 빈 시간 찾기</title>
+<meta name="description" content="하원부터 내가 도착할 때까지, 아이를 맡을 사람이 없는 시간을 분 단위로 찾아 줘요.">
+<meta property="og:title" content="와치메이트">
+<meta property="og:description" content="하원부터 내가 도착할 때까지 비는 시간을 찾아 줘요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+  <header class="bar">
+    <a class="brand" href="/" data-link>와치메이트</a>
+    <a class="bar-link" href="/" data-link id="bar-new" hidden>새로 계산</a>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p style="padding:24px">이 화면은 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
